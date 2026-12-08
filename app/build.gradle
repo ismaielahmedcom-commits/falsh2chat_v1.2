@@ -1,0 +1,35 @@
+plugins { id 'com.android.application' }
+
+android {
+    namespace 'net.al3arabi.flash2chat'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'net.al3arabi.flash2chat'
+        minSdk 24
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+        // رابط موقعك: غيّره هنا فقط إن تغيّر العنوان
+        buildConfigField 'String', 'APP_URL', '"https://al3arabi.net/flash2chat/"'
+    }
+    buildFeatures { buildConfig true }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildTypes {
+        // نبني نسخة موقّعة بمفتاح التجربة ليسهل تثبيتها مباشرة
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug
+        }
+    }
+}
+
+// إشعارات Firebase: تُفعَّل فقط إذا وضعت ملف google-services.json داخل مجلد app
+if (file('google-services.json').exists()) { apply plugin: 'com.google.gms.google-services' }
+
+dependencies {
+    implementation platform('com.google.firebase:firebase-bom:33.1.2')
+    implementation 'com.google.firebase:firebase-messaging'
+}
